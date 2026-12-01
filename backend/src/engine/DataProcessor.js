@@ -1,6 +1,6 @@
 export class DataProcessor {
   /**
-   * Parses and validates timestamp strings into a numeric sort key (ms or minutes).
+   * Parses and validates timestamp strings into a numeric sort key (ms or seconds).
    * Supports ISO / "YYYY-MM-DD HH:mm[:ss]" as well as standalone "H:mm" / "HH:mm[:ss]".
    */
   static parseTimestamp(rawTs) {
@@ -146,7 +146,7 @@ export class DataProcessor {
       throw new Error('No valid OHLCV candles remained after sanitization.');
     }
 
-    // O(n) sliding-window SMAs
+    // O(n) sliding-window SMAs (uses fastMA / slowMA matching Strategy.js)
     let fastSum = 0;
     let slowSum = 0;
 
@@ -158,8 +158,8 @@ export class DataProcessor {
       if (i >= fastPeriod) fastSum -= validCandles[i - fastPeriod].close;
       if (i >= slowPeriod) slowSum -= validCandles[i - slowPeriod].close;
 
-      validCandles[i].fastSMA = i >= fastPeriod - 1 ? fastSum / fastPeriod : null;
-      validCandles[i].slowSMA = i >= slowPeriod - 1 ? slowSum / slowPeriod : null;
+      validCandles[i].fastMA = i >= fastPeriod - 1 ? fastSum / fastPeriod : null;
+      validCandles[i].slowMA = i >= slowPeriod - 1 ? slowSum / slowPeriod : null;
     }
 
     return { candles: validCandles, dataLogs };

@@ -36,8 +36,8 @@ describe('Trading Strategy Backtesting Engine', () => {
     assert.equal(dataLogs.length, 0);
   });
 
-  it('enforces warmup period and generates BUY/SELL signals only on SMA crossovers', () => {
-    const closes = [10, 10, 10, 20, 5];
+ it('enforces warmup period and generates BUY/SELL signals only on SMA crossovers', () => {
+    const closes = [12, 11, 10, 20, 5, 5];
     const csv = [
       'timestamp,open,high,low,close,volume',
       ...closes.map((c, i) => `09:${15 + i},${c},${c + 1},${c - 1},${c},100`),
@@ -47,7 +47,7 @@ describe('Trading Strategy Backtesting Engine', () => {
     const strategy = new SMACrossoverStrategy(2, 3);
     const signals = strategy.generateSignals(candles);
 
-    assert.deepEqual(signals, ['HOLD', 'HOLD', 'HOLD', 'BUY', 'SELL']);
+    assert.deepEqual(signals, ['HOLD', 'HOLD', 'HOLD', 'BUY', 'HOLD', 'SELL']);
   });
 
   it('executes BUY at t+1 Open, caps allocation at 20%, and deducts 0.1% fees', () => {
