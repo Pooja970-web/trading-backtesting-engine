@@ -11,7 +11,13 @@ const PORT = process.env.PORT || 5000;
 
 app.use(cors());
 app.use(express.json());
-
+app.get('/', (_req, res) => {
+  res.json({
+    service: 'SMA Crossover Backtesting Engine API',
+    status: 'running',
+    endpoints: ['/api/health', '/api/backtest', '/api/backtest/compare', '/api/backtest/history'],
+  });
+});
 app.get('/api/health', (_req, res) => {
   res.json({
     status: 'ok',
