@@ -118,4 +118,4 @@ Running `node backend/src/cli.js` on the included 300-candle sample dataset prod
 
 | Strategy Metrics & Equity Curve | Multi-Parameter Preset Comparison |
 | :---: | :---: |
-| ![Dashboard Overview](docs/dashboard1.png) | ![Preset Comparison](docs/dashboard2.png) |
+| <img src="./docs/dashboard1.png" alt="Dashboard Overview" width="100%" /> | <img src="./docs/dashboard2.png" alt="Preset Comparison" width="100%" /> |
