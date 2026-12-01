@@ -5,8 +5,7 @@ import MetricsCards from './components/MetricsCards';
 import EquityChart from './components/EquityChart';
 import TradeTable from './components/TradeTable';
 
-const API_BASE = 'http://localhost:5000/api/backtest';
-
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/backtest';
 export default function App() {
   const [report, setReport] = useState(null);
   const [comparisons, setComparisons] = useState(null);
